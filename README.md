@@ -12,7 +12,7 @@ Geminiには、出走者名とそれぞれの特徴を渡し、一戦ぶんの�
 
 ## 動かし方
 
-`index.html` をブラウザで開き、「Geminiの設定」に自分のGemini APIキーを入れる。ビルドやサーバーは不要。キーはそのブラウザのlocalStorageに保存され、Gemini APIにだけ送信される。モデル名も同じ場所で変更できる。初期値は応答の速いlite系で、`gemini-3.8-flash` や `gemini-3.5-flash` では思考が長くタイムアウトすることがある。
+`index.html` をブラウザで開き、「Geminiの設定」に自分のGemini APIキーを入れる。ビルドやサーバーは不要。キーはそのブラウザのlocalStorageに保存され、Gemini APIにだけ送信される。モデル名も同じ場所で変更できる。初期値は応答の速い `gemini-3.5-flash-lite` で、`gemini-3.8-flash` や `gemini-3.5-flash` では思考が長くタイムアウトすることがある。
 
 ## 標準の出走者
 

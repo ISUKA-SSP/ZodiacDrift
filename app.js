@@ -1,7 +1,7 @@
 'use strict';
 
 const SIZE = 12;
-const DEFAULT_MODEL = 'gemini-flash-lite-latest';
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const STORE = { entries: 'zodiacdrift.entries', key: 'zodiacdrift.apiKey', model: 'zodiacdrift.model' };
 
 const ZODIAC = [
