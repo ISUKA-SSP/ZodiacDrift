@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZodiacDrift — 干支改定記念杯</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="race-no">第1回 干支改定記念杯</p>
+  <h1>十二支は、着順で決める。</h1>
+</header>
+
+<main>
+  <section id="view-entry">
+    <div class="section-head">
+      <h2>あなたの12種を選ぶ</h2>
+      <div class="actions">
+        <button type="button" id="preset">文房具12子に戻す</button>
+        <button type="button" id="clear">全部空にする</button>
+      </div>
+    </div>
+    <p class="note">動物でも道具でも概念でもかまいません。特徴を書いておくと、レース展開に絡みます。枠順は発走時の抽選で決まります。</p>
+    <form id="entry-form" novalidate>
+      <ol id="entries"></ol>
+      <details id="settings">
+        <summary>Geminiの設定</summary>
+        <label for="api-key">APIキー</label>
+        <input id="api-key" type="password" autocomplete="off" spellcheck="false">
+        <label for="model">モデル</label>
+        <input id="model" type="text" autocomplete="off" spellcheck="false">
+        <p class="note">キーはこのブラウザに保存され、Gemini APIにだけ送信されます。共用の端末では使い終わったら消してください。</p>
+      </details>
+      <p id="error" class="error" role="alert" hidden></p>
+      <button type="submit" id="start" class="primary">この12種で出走する</button>
+    </form>
+  </section>
+
+  <section id="view-race" hidden>
+    <h2 id="scene-title" tabindex="-1"></h2>
+    <ol id="track" aria-label="出走者と現在の位置"></ol>
+    <p id="commentary" aria-live="polite"></p>
+    <button type="button" id="next" class="primary"></button>
+  </section>
+
+  <section id="view-result" hidden>
+    <h2 id="result-title" tabindex="-1">新しい十二支</h2>
+    <p id="year-line"></p>
+    <table>
+      <thead><tr><th scope="col">着順</th><th scope="col">十二支</th><th scope="col">馬番</th><th scope="col">出走者</th></tr></thead>
+      <tbody id="result-body"></tbody>
+    </table>
+    <div class="actions">
+      <button type="button" id="again" class="primary">同じ12種でもう一戦</button>
+      <button type="button" id="edit">12種を選び直す</button>
+    </div>
+    <p id="again-error" class="error" role="alert" hidden></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
