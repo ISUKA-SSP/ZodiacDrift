@@ -1,7 +1,7 @@
 'use strict';
 
 const SIZE = 12;
-const DEFAULT_MODEL = 'gemini-3.8-flash';
+const DEFAULT_MODEL = 'gemini-flash-lite-latest';
 const STORE = { entries: 'zodiacdrift.entries', key: 'zodiacdrift.apiKey', model: 'zodiacdrift.model' };
 
 const ZODIAC = [
@@ -168,7 +168,7 @@ async function generateRace(runners, key, model) {
     });
     body = await res.json();
   } catch (e) {
-    if (e.name === 'TimeoutError') throw new Error('Geminiの応答が2分以内に届きませんでした。もう一度出走してください。');
+    if (e.name === 'TimeoutError') throw new Error('Geminiの応答が2分以内に届きませんでした。設定のモデルをlite系にすると速くなります。');
     if (!res) throw new Error('Geminiに接続できませんでした。通信状況を確認してください。');
     throw new Error(`Geminiの応答を読み取れませんでした（HTTP ${res.status}）。`);
   }
